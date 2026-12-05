@@ -128,15 +128,22 @@ export function Hero({ dict, projects, profile }: Props) {
 
 /** Decorative stack with the screenshots of the featured projects; the cards below carry the links. */
 function ProjectStack({ projects }: { projects: Project[] }) {
-  const [front, back] = projects
+  const [front, back] = projects.filter((project) => project.group !== "anatomy")
+  const anatomy = projects.find((project) => project.slug === "kawa-anatomy")
   if (!front || !back) return null
 
+  const card = "absolute w-[86%] overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/40"
   return (
-    <div aria-hidden="true" className="stack-in relative hidden aspect-square lg:block">
-      <div className="absolute top-0 right-0 w-[88%] rotate-[5deg] overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/40">
+    <div aria-hidden="true" className="stack-in relative hidden aspect-[5/6] lg:block">
+      {anatomy && (
+        <div className={`${card} top-0 left-0 -rotate-[3deg]`}>
+          <Image src={anatomy.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
+        </div>
+      )}
+      <div className={`${card} ${anatomy ? "top-[30%]" : "top-0"} right-0 rotate-[5deg]`}>
         <Image src={back.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
       </div>
-      <div className="absolute bottom-2 left-0 w-[88%] -rotate-[4deg] overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/40">
+      <div className={`${card} bottom-0 left-[4%] -rotate-[4deg]`}>
         <Image src={front.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
       </div>
     </div>
