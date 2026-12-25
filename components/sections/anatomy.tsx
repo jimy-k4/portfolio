@@ -1,7 +1,8 @@
 import type { Dictionary } from "@/content/dictionary"
 import type { Project } from "@/content/projects"
-import { ProjectCard } from "@/components/project-card"
+import { AnatomyPanel } from "@/components/anatomy-panel"
 import { SectionHeading } from "@/components/section-heading"
+import { container } from "@/components/styles"
 
 type Props = {
   dict: Dictionary
@@ -14,25 +15,12 @@ export function Anatomy({ dict, projects }: Props) {
   if (anatomies.length === 0) return null
 
   return (
-    <section id="anatomy" aria-labelledby="anatomy-title" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
-        <SectionHeading
-          id="anatomy-title"
-          index="02"
-          label={dict.anatomy.label}
-          title={dict.anatomy.title}
-          subtitle={dict.anatomy.subtitle}
-        />
-
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+    <section id="anatomy" aria-labelledby="anatomy-title" className="negative border-y-[3px] border-line-strong">
+      <div className={`${container} py-20 sm:py-28`}>
+        <SectionHeading id="anatomy-title" title={dict.anatomy.title} subtitle={dict.anatomy.subtitle} />
+        <div className="mt-14 space-y-24 sm:space-y-32">
           {anatomies.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              labels={dict.work}
-              featured
-              wide={anatomies.length % 2 === 1 && index === anatomies.length - 1}
-            />
+            <AnatomyPanel key={project.slug} project={project} labels={dict.work} flipped={index % 2 === 1} />
           ))}
         </div>
       </div>

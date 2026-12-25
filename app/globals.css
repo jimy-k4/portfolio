@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-hand: var(--font-reenie), "Comic Sans MS", cursive;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -16,46 +17,79 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
 
-  /* FC Barcelona's colours, only for the Barça section. The same in light and dark. */
-  --color-barca-blau: #004d98;
-  --color-barca-grana: #a50044;
-  --color-barca-gold: #edbb00;
-  --color-barca-navy: #0b1633;
+  /* From the 1999 paint of the ZX-6R: the same in light and dark. */
+  --color-lime: #7fd22f;
+  --color-violet: #49328a;
+  --color-ink: #121210;
+  --color-bone: #efede4;
+  --color-steel: #a9c7dd;
+  --color-lilac: #c4b9ec;
 }
 
-/* Light and dark follow the system setting. Text colours keep at least 4.5:1 on --bg and --surface. */
+/*
+ * A photocopied workshop manual: bone paper and black toner, with the colours of the bike's decals.
+ * Dark is the same sheet in negative. Text colours keep at least 4.5:1 on --bg and --surface.
+ */
 :root {
   color-scheme: light dark;
-  --bg: oklch(0.982 0.003 106);
-  --surface: oklch(1 0 0);
-  --fg: oklch(0.2 0.006 265);
-  --muted: oklch(0.44 0.01 265);
-  --subtle: oklch(0.5 0.01 265);
-  --line: oklch(0.2 0.006 265 / 0.1);
-  --line-strong: oklch(0.2 0.006 265 / 0.22);
-  --accent: oklch(0.89 0.19 125);
-  --accent-ink: oklch(0.22 0.04 130);
-  --accent-text: oklch(0.47 0.13 135);
+  --bg: #d6d4ca;
+  --surface: #efede4;
+  --fg: #121210;
+  --muted: #3d3c36;
+  --subtle: #52504a;
+  --line: rgb(18 18 16 / 0.28);
+  --line-strong: #121210;
+  --accent: #7fd22f;
+  --accent-ink: #121210;
+  --accent-text: #49328a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: oklch(0.145 0.004 265);
-    --surface: oklch(0.185 0.005 265);
-    --fg: oklch(0.96 0.003 265);
-    --muted: oklch(0.74 0.008 265);
-    --subtle: oklch(0.66 0.008 265);
-    --line: oklch(1 0 0 / 0.09);
-    --line-strong: oklch(1 0 0 / 0.18);
-    --accent: oklch(0.9 0.19 125);
-    --accent-ink: oklch(0.2 0.04 130);
-    --accent-text: oklch(0.9 0.19 125);
+    --bg: #121210;
+    --surface: #1d1d1a;
+    --fg: #efede4;
+    --muted: #c3c0b5;
+    --subtle: #a5a298;
+    --line: rgb(239 237 228 / 0.26);
+    --line-strong: #efede4;
+    --accent-text: #7fd22f;
   }
+}
+
+/* A section always in negative, whatever the theme. */
+@utility negative {
+  --bg: #121210;
+  --surface: #1d1d1a;
+  --fg: #efede4;
+  --muted: #c3c0b5;
+  --subtle: #a5a298;
+  --line: rgb(239 237 228 / 0.26);
+  --line-strong: #efede4;
+  --accent-text: #7fd22f;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* A section flooded with the bike's green, black on top. */
+@utility flooded {
+  --bg: #7fd22f;
+  --surface: #96dd52;
+  --fg: #121210;
+  --muted: #1c2411;
+  --subtle: #232c17;
+  --line: rgb(18 18 16 / 0.4);
+  --line-strong: #121210;
+  --accent: #121210;
+  --accent-ink: #7fd22f;
+  --accent-text: #121210;
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 @layer base {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -65,55 +99,44 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--color-violet);
+    color: var(--color-bone);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-text);
+    outline: 3px solid var(--accent-text);
     outline-offset: 3px;
   }
 }
 
-@utility dot-grid {
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 90% 70% at 30% 0%, black 30%, transparent 75%);
+/* Specks of the photocopier's glass over the paper. */
+@utility grain {
+  background-image: url("../assets/texture/grain.webp");
+  background-size: 420px;
 }
 
-@utility accent-glow {
-  background: radial-gradient(
-    40rem 28rem at 15% -5%,
-    color-mix(in oklch, var(--accent) 22%, transparent),
-    transparent 70%
-  );
-}
+/* Big type in worn toner: ragged edges (the filters in the layout) and missing specks, both to the scale of the type. */
+@utility toner {
+  filter: url("#rough-small");
+  mask-image: url("../assets/texture/toner.webp");
+  mask-size: max(2.6em, 20rem);
 
-/* The Barça panel: deep navy lit in blau and grana. White text keeps well over 7:1 on all of it. */
-@utility blaugrana {
-  background-color: var(--color-barca-navy);
-  background-image:
-    radial-gradient(55rem 30rem at 100% 0%, color-mix(in oklch, var(--color-barca-grana) 50%, transparent), transparent 70%),
-    radial-gradient(50rem 28rem at 0% 100%, color-mix(in oklch, var(--color-barca-blau) 55%, transparent), transparent 70%);
-
-  & :focus-visible {
-    outline-color: white;
+  @media (width >= 64rem) {
+    filter: url("#rough");
   }
 }
 
-/* The shirt's stripes, fading out before they reach the text. */
-@utility blaugrana-stripes {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--color-barca-blau) 0 3rem,
-    var(--color-barca-grana) 3rem 6rem
-  );
-  opacity: 0.3;
-  mask-image: linear-gradient(100deg, transparent 40%, black 95%);
+@utility tape {
+  position: absolute;
+  width: 7.5rem;
+  height: 2rem;
+  background: rgb(236 226 164 / 0.86);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  pointer-events: none;
 }
 
-@utility crest {
-  filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.45));
+@utility torn {
+  clip-path: polygon(0 1.4%, 14% 0, 31% 1.2%, 55% 0.2%, 78% 1.4%, 100% 0, 99.2% 32%, 100% 66%, 99% 99%, 72% 98.4%, 46% 100%, 21% 98.6%, 0.8% 100%, 1% 60%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -121,24 +144,17 @@
     scroll-behavior: smooth;
   }
 
-  /* Hero: children rise one after another on load. */
-  .rise > * {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .rise > :nth-child(2) { animation-delay: 80ms; }
-  .rise > :nth-child(3) { animation-delay: 160ms; }
-  .rise > :nth-child(4) { animation-delay: 240ms; }
-  .rise > :nth-child(5) { animation-delay: 320ms; }
-  .stack-in {
-    animation: rise 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Hero: the pieces are slapped onto the sheet one after another. */
+  .slap {
+    animation: slap 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
   }
 
-  /* Sections fade in as they scroll into view, where the browser supports it. */
+  /* Sections come up as they scroll into view, where the browser supports it. */
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -147,5 +163,12 @@
   from {
     opacity: 0;
     translate: 0 1.25rem;
+  }
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    scale: 1.12;
   }
 }

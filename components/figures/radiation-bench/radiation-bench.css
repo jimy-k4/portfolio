@@ -1,5 +1,5 @@
 /* The bench in the portfolio's colours: the kit's tokens mapped onto the site's, light first and dark
-   with the system setting. The lit accent is the site's lime: it only marks the fault. */
+   with the system setting. The lit accent is the site's own: it only marks the fault. */
 .iso.tfg-bench {
   --anatomy-page: var(--bg);
   --anatomy-card: var(--surface);
@@ -23,7 +23,7 @@
   --anatomy-halo: #8a8a80;
   --anatomy-halo-opacity: 0.32;
   --anatomy-dot: #3a3a3e;
-  --anatomy-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --anatomy-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --tf-liquid: #d3d6db;
   --tf-liquid-top: #e4e6ea;
   --tf-glass: #0000000a;
@@ -54,8 +54,8 @@
 }
 
 .tfg-bench .iso-plate {
-  border-radius: 1.5rem;
-  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--line-strong);
 }
 
 .tfg-bench .iso-legend {

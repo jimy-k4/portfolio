@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n"
 
-/** A heading with one word set in the italic serif: `${before}<em>${em}</em>${after}`. */
+/** A heading with one word on a strip of colour: `${before}<em>${em}</em>${after}`. */
 export type AccentTitle = { before: string; em: string; after: string }
 
 const en = {
@@ -16,7 +16,6 @@ const en = {
     work: "Work",
     anatomy: "Anatomies",
     experience: "Experience",
-    offTheClock: "Off the clock",
     contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -25,17 +24,20 @@ const en = {
   hero: {
     eyebrow: "Computer Engineer · Senior Full Stack Developer",
     description:
-      "I build software people actually use. By day, software for tax administrations in Spain and Latin America at gtt; the rest of the time, my own products like Gym.y and Bruto, with one rule: easy to use and accessible to everyone.",
+      "I build software people actually use. By day, software for tax administrations in Spain and Latin America at gtt; the rest of the time, my own products, like Gym.y and Bruto, and two vehicles drawn part by part, with one rule: easy to use and accessible to everyone.",
     cta: "See my work",
     email: "Email me",
     nowBuilding: "Now building",
+    /** Handwritten beside the bike, on large screens. */
+    note: "every part with\nits part number",
+    select: "Pick a project",
   },
   work: {
-    label: "Work",
     title: { before: "Selected ", em: "work", after: "" } as AccentTitle,
     subtitle: "Products I have designed, built and shipped. The first two are live and in use.",
     code: "Code",
     privateCode: "Private code",
+    visit: "All its systems",
     tech: "Technologies",
     with: "With",
     highlights: "Highlights",
@@ -46,27 +48,19 @@ const en = {
     newTab: "(opens in a new tab)",
   },
   anatomy: {
-    label: "Anatomies",
     title: { before: "Machines, ", em: "part by part", after: "" } as AccentTitle,
     subtitle:
       "Interactive viewers of my own vehicles, drawn from the factory manuals and the parts catalogue: every part with its real number, every system working live.",
   },
-  offTheClock: {
-    label: "Off the clock",
-    title: { before: "Off the ", em: "clock", after: "" } as AccentTitle,
-    subtitle: "Away from my job and my own products: competitions, teams and whatever else I sign up for.",
-  },
   experience: {
-    label: "Experience",
     title: { before: "Professional ", em: "trajectory", after: "" } as AccentTitle,
     subtitle: "Passionate about creating and inspired by what I have yet to master. Ignorance is just a state of transition.",
-    kinds: { work: "Work", education: "Education" },
+    kinds: { work: "Work", education: "Education", competition: "Competition" },
     skills: "Tech I work with",
     languages: "Languages",
     certifications: "Certifications · OpenWebinars",
   },
   contact: {
-    label: "Contact",
     title: { before: "Let's build something ", em: "together", after: "." } as AccentTitle,
     description: "Have a project in mind, or want to talk about one of mine? I take on freelance work and I'm open to new opportunities.",
     copy: "Copy email address",
@@ -95,7 +89,6 @@ const es: Dictionary = {
     work: "Proyectos",
     anatomy: "Anatomías",
     experience: "Trayectoria",
-    offTheClock: "Fuera de horario",
     contact: "Contacto",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -104,17 +97,19 @@ const es: Dictionary = {
   hero: {
     eyebrow: "Ingeniero Informático · Desarrollador Senior Full Stack",
     description:
-      "Construyo software que la gente usa de verdad. De día, software para haciendas públicas de España y Latinoamérica en gtt; el resto del tiempo, productos propios como Gym.y y Bruto, con una regla: que sean fáciles de usar y accesibles para todos.",
+      "Construyo software que la gente usa de verdad. De día, software para haciendas públicas de España y Latinoamérica en gtt; el resto del tiempo, productos propios, como Gym.y y Bruto, y dos vehículos dibujados pieza a pieza, con una regla: que sean fáciles de usar y accesibles para todos.",
     cta: "Ver proyectos",
     email: "Escríbeme",
     nowBuilding: "Ahora mismo",
+    note: "cada pieza con\nsu número de recambio",
+    select: "Elige un proyecto",
   },
   work: {
-    label: "Proyectos",
     title: { before: "Proyectos ", em: "destacados", after: "" },
     subtitle: "Productos que he diseñado, construido y publicado. Los dos primeros están en marcha y en uso.",
     code: "Código",
     privateCode: "Código privado",
+    visit: "Todos sus sistemas",
     tech: "Tecnologías",
     with: "Con",
     highlights: "Lo esencial",
@@ -125,27 +120,19 @@ const es: Dictionary = {
     newTab: "(se abre en una pestaña nueva)",
   },
   anatomy: {
-    label: "Anatomías",
     title: { before: "Máquinas, ", em: "pieza a pieza", after: "" },
     subtitle:
       "Visores interactivos de mis propios vehículos, dibujados con los manuales de fábrica y el catálogo de recambios: cada pieza con su número real, cada sistema funcionando en vivo.",
   },
-  offTheClock: {
-    label: "Fuera de horario",
-    title: { before: "Fuera de ", em: "horario", after: "" },
-    subtitle: "Lejos de mi trabajo y de mis productos: competiciones, equipos y lo que se me ocurra apuntarme.",
-  },
   experience: {
-    label: "Trayectoria",
     title: { before: "Trayectoria ", em: "profesional", after: "" },
     subtitle: "Apasionado de crear e inspirado por lo que aún no domino. El desconocimiento es un simple estado de transición.",
-    kinds: { work: "Trabajo", education: "Formación" },
+    kinds: { work: "Trabajo", education: "Formación", competition: "Competición" },
     skills: "Con qué trabajo",
     languages: "Idiomas",
     certifications: "Certificaciones · OpenWebinars",
   },
   contact: {
-    label: "Contacto",
     title: { before: "¿Construimos algo ", em: "juntos", after: "?" },
     description: "¿Tienes un proyecto en mente o quieres hablar de alguno de los míos? Acepto encargos y estoy abierto a nuevas oportunidades.",
     copy: "Copiar dirección de email",

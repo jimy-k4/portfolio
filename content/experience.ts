@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n"
 
 export type Experience = {
-  kind: "work" | "education"
+  kind: "work" | "education" | "competition"
   /** An interactive figure shown under the entry. */
   figure?: "radiation-bench"
   role: string
@@ -26,6 +26,8 @@ type ExperienceData = {
 const thesisPost =
   "https://www.linkedin.com/posts/juan-llinares-mauri_tfg-activity-7241391095534829569-9FMg"
 const thesisRepo = "https://github.com/jimy-k4/TFG"
+const hackSite = "https://gtt-talentarena.github.io/"
+const hackRepo = "https://github.com/GTT-TalentArena/more-than-a-hack-2027"
 
 const experience: ExperienceData[] = [
   {
@@ -123,6 +125,36 @@ const experience: ExperienceData[] = [
         links: [
           { label: "Leer el TFG", url: thesisPost },
           { label: "Código", url: thesisRepo },
+        ],
+      },
+    },
+  },
+  {
+    kind: "competition",
+    show: true,
+    text: {
+      en: {
+        role: "More than a Hack 2027",
+        company: "FC Barcelona, Metrica Sports and Mobile World Capital",
+        period: "Oct - Nov 2026",
+        description:
+          "A football data hackathon: which team has the ball in every frame of a LaLiga match. I competed with GTT, a team of five, and built its website, its log and the first studies of the metric. We finished 374th of 800.",
+        achievements: [],
+        links: [
+          { label: "Team website", url: hackSite },
+          { label: "Code", url: hackRepo },
+        ],
+      },
+      es: {
+        role: "More than a Hack 2027",
+        company: "FC Barcelona, Metrica Sports y Mobile World Capital",
+        period: "Oct - Nov 2026",
+        description:
+          "Un hackathon de datos de fútbol: qué equipo tiene el balón en cada fotograma de un partido de LaLiga. Competí con GTT, un equipo de cinco, e hice su web, su log y los primeros estudios de la métrica. Quedamos en el puesto 374 de 800.",
+        achievements: [],
+        links: [
+          { label: "Web del equipo", url: hackSite },
+          { label: "Código", url: hackRepo },
         ],
       },
     },

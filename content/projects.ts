@@ -4,10 +4,10 @@ import type { Locale } from "@/lib/i18n"
 import beaconSplit from "@/assets/projects/beacon-split.webp"
 import bruto from "@/assets/projects/bruto.webp"
 import gymy from "@/assets/projects/gymy.webp"
-import homie from "@/assets/projects/homie.webp"
+import kawaLight from "@/assets/projects/kawa-anatomy-light.webp"
 import kawaAnatomy from "@/assets/projects/kawa-anatomy.webp"
+import lexusLight from "@/assets/projects/lexus-anatomy-light.webp"
 import lexusAnatomy from "@/assets/projects/lexus-anatomy.webp"
-import nhoa from "@/assets/projects/nhoa.webp"
 
 type ProjectText = {
   description: string
@@ -18,6 +18,8 @@ type ProjectText = {
   /** A result worth showing off, e.g. a Product Hunt rank; links to `awardUrl`. */
   award?: string
   imageAlt: string
+  /** For the anatomies: the line above the drawing, the button that opens that figure and the key figures. */
+  drawing?: { caption: string; action: string; facts: { value: string; label: string }[] }
 }
 
 type ProjectData = {
@@ -32,6 +34,8 @@ type ProjectData = {
   group?: "anatomy"
   tech: string[]
   image: StaticImageData
+  /** The large drawing of an anatomy, with a transparent background, the colour behind it and the figure it comes from. */
+  drawing?: { light: StaticImageData; plate: "lilac" | "steel"; url: string }
   /** Live site, or `null` when there is no public page to visit. */
   link: string | null
   /** Public repository, or `null` when the code is private. */
@@ -47,7 +51,10 @@ type ProjectData = {
   text: Record<Locale, ProjectText>
 }
 
-export type Project = Omit<ProjectData, "text"> & ProjectText
+export type Project = Omit<ProjectData, "text" | "drawing"> &
+  Omit<ProjectText, "drawing"> & {
+    drawing?: NonNullable<ProjectData["drawing"]> & NonNullable<ProjectText["drawing"]>
+  }
 
 const edu = { name: "Edu Ruiz", url: "https://github.com/hxst1" }
 
@@ -145,6 +152,11 @@ const projects: ProjectData[] = [
     group: "anatomy",
     tech: ["JavaScript", "SVG", "Node.js", "Anatomy kit", "Neon", "Vercel"],
     image: kawaAnatomy,
+    drawing: {
+      light: kawaLight,
+      plate: "lilac",
+      url: "https://kawa-anatomy.vercel.app/figures/carroceria/carroceria.html?colorway=7F",
+    },
     link: "https://kawa-anatomy.vercel.app/",
     repo: null,
     text: {
@@ -156,11 +168,20 @@ const projects: ProjectData[] = [
           "Twelve systems, each its own figure in the same world and camera: front brake, fork, cooling, engine, fuel, gearbox, chassis, wheels, exhaust, bodywork and electrics.",
           "Every part carries its part number, how many the bike has, its tightening torque and the manual pages. The figures come apart in three stages and turn in 30° steps, each view with its own exact paint order.",
           "They work live: the engine runs its four strokes, the coolant flows and the thermostat opens with temperature, the rear suspension compresses with the manual's progressive linkage, and the ignition key shows which wires conduct.",
-          "Curved bodywork drawn as surfaces sampled into isometric faces, with marching squares and light bands, something the drawing kit did not do.",
+          "The bodywork wears its factory paint: the eight schemes of 1998 and 1999, with their stripes and lettering redrawn as vectors over the curved surface of each panel.",
           "Each page opens offline with no server; the logbook keeps the service history in Postgres on Neon.",
         ],
         imageAlt:
-          "kawa-anatomy cover: the viewer showing the whole ZX-6R G in isometric drawing twice, without its fairing (frame, engine and wheels in sight) and with the fairing, tank, seat and screen on",
+          "The bodywork of the Kawasaki ZX-6R in isometric drawing, in its 1999 factory paint: lime green with purple and white stripes and a dark grey belly, over the see-through frame and wheels",
+        drawing: {
+          caption: "ZX-6R G · Bodywork · 1999 paint, code 7F",
+          action: "Open the bodywork",
+          facts: [
+            { value: "12", label: "systems, each one its own figure" },
+            { value: "8", label: "factory paint schemes, 1998 and 1999" },
+            { value: "30°", label: "per step, twelve views of every figure" },
+          ],
+        },
       },
       es: {
         status: "En desarrollo",
@@ -170,11 +191,20 @@ const projects: ProjectData[] = [
           "Doce sistemas, cada uno con su figura en el mismo mundo y con la misma cámara: freno delantero, horquilla, refrigeración, motor, alimentación, cambio, chasis, ruedas, escape, carrocería y sistema eléctrico.",
           "Cada pieza lleva su número de recambio, cuántas lleva la moto, su par de apriete y las páginas del manual. Las figuras se desmontan en tres tiempos y giran de 30 en 30°, cada vista con su orden de pintado exacto.",
           "Funcionan en vivo: el motor hace sus cuatro tiempos, el agua corre y el termostato abre con la temperatura, la suspensión trasera se hunde con las bieletas progresivas del manual y la llave dice qué hilos conducen.",
-          "La carrocería curva, dibujada como superficies muestreadas en caras isométricas con marching squares y bandas de luz, algo que el kit de dibujo no hacía.",
+          "La carrocería lleva su pintura de fábrica: las ocho decoraciones de 1998 y 1999, con las franjas y los rótulos redibujados en vector sobre la superficie curva de cada panel.",
           "Cada página se abre sin conexión ni servidor; el libro de taller guarda el historial en Postgres, en Neon.",
         ],
         imageAlt:
-          "Portada de kawa-anatomy: el visor con la ZX-6R G entera en dibujo isométrico dos veces, sin carenado (a la vista el chasis, el motor y las ruedas) y con el carenado, el depósito, el asiento y la cúpula puestos",
+          "La carrocería de la Kawasaki ZX-6R en dibujo isométrico, con su pintura de fábrica de 1999: verde lima con franjas violetas y blancas y la panza gris oscuro, sobre el chasis y las ruedas transparentes",
+        drawing: {
+          caption: "ZX-6R G · Carrocería · pintura de 1999, código 7F",
+          action: "Abrir la carrocería",
+          facts: [
+            { value: "12", label: "sistemas, cada uno con su figura" },
+            { value: "8", label: "pinturas de fábrica, de 1998 y 1999" },
+            { value: "30°", label: "por paso, doce vistas de cada figura" },
+          ],
+        },
       },
     },
   },
@@ -187,6 +217,7 @@ const projects: ProjectData[] = [
     group: "anatomy",
     tech: ["JavaScript", "SVG", "Node.js", "Anatomy kit", "Vercel"],
     image: lexusAnatomy,
+    drawing: { light: lexusLight, plate: "steel", url: "https://lexus-anatomy.vercel.app/vano" },
     link: "https://lexus-anatomy.vercel.app/",
     repo: null,
     text: {
@@ -195,53 +226,46 @@ const projects: ProjectData[] = [
         description:
           "My 2000 Lexus IS200, wire by wire: the drawings of kawa-anatomy taken to a whole car, built from Toyota's repair manual and the parts catalogue for its own VIN, with a guided electrical diagnosis and a workshop logbook.",
         highlights: [
-          "Six systems in one car: engine and gearbox, transmission and steering, suspension and brakes, interior, electrics, and the body cut into its 43 panels. 1,333 parts, each with its EPC reference and where it comes from.",
-          "The electrical system is simulated: turn the key to LOCK, ACC, ON or START, work a control, and the 89 harness runs light up with voltage, current or return to ground.",
+          "Six systems in one car: engine and gearbox, transmission and steering, suspension and brakes, interior, electrics, and the body cut into its 45 panels. 1,384 parts, each with its EPC reference and where it comes from.",
+          "The engine bay as you see it with the bonnet open, every part measured in photos of standard cars: sheet metal, engine, air box, radiator, brakes, relay boxes and harnesses. Any of them can be hidden or made see-through.",
+          "The electrical system is simulated: turn the key to LOCK, ACC, ON or START, work a control, and the 91 harness runs light up with voltage, current or return to ground.",
           "A guided diagnosis for eleven faults, from a starter that will not turn to an SRS light that skips its check. It asks first what can be seen, then what to measure with the multimeter, and the expected readings come from the circuit simulator.",
           "A parts finder by name in Spanish or English, OEM reference or diagram code, and a logbook with the manual's service schedule.",
         ],
         imageAlt:
-          "lexus-anatomy cover: the IS200's electrical system in isometric drawing with the engine running, its harnesses lit by voltage, current and return to ground, and the card of the main engine-room harness with its EPC reference",
+          "The engine bay of the Lexus IS200 in isometric drawing with the bonnet open: the 1G-FE engine with its air box and intake, the copper heat shields of the exhaust, the radiator, the brake hydraulics and the wiring",
+        drawing: {
+          caption: "IS200 GXE10 · Engine bay · 1G-FE",
+          action: "Open the engine bay",
+          facts: [
+            { value: "1,384", label: "parts, each with its reference and its source" },
+            { value: "91", label: "harness runs that light up with the key" },
+            { value: "11", label: "faults with a guided diagnosis" },
+          ],
+        },
       },
       es: {
         status: "En desarrollo",
         description:
           "Mi Lexus IS200 del 2000, cable a cable: los dibujos de kawa-anatomy llevados a un coche entero, hechos con el manual de reparación de Toyota y el catálogo de recambios de su propio bastidor, con un diagnóstico eléctrico guiado y un libro de taller.",
         highlights: [
-          "Seis sistemas en un coche: motor y cambio, transmisión y dirección, suspensión y frenos, interior, sistema eléctrico y la carrocería cortada en sus 43 paneles. 1333 piezas, cada una con su referencia del EPC y su fuente.",
-          "El sistema eléctrico está simulado: pon la llave en LOCK, ACC, ON o arranque, acciona un mando y los 89 tramos de mazo se encienden con tensión, corriente o retorno a masa.",
+          "Seis sistemas en un coche: motor y cambio, transmisión y dirección, suspensión y frenos, interior, sistema eléctrico y la carrocería cortada en sus 45 paneles. 1384 piezas, cada una con su referencia del EPC y su fuente.",
+          "El vano motor como se ve con el capó abierto, con cada pieza medida en fotos de coches de serie: chapa, motor, caja del aire, radiador, frenos, cajas de relés y mazos. Cualquiera se puede ocultar o transparentar.",
+          "El sistema eléctrico está simulado: pon la llave en LOCK, ACC, ON o arranque, acciona un mando y los 91 tramos de mazo se encienden con tensión, corriente o retorno a masa.",
           "Un diagnóstico guiado para once averías, desde un motor de arranque que no gira hasta un testigo SRS que no hace el chequeo. Pregunta primero lo que se ve y luego lo que se mide con el polímetro, y las lecturas esperadas salen del simulador del circuito.",
           "Un buscador de piezas por nombre en español o inglés, referencia OEM o código del despiece, y un libro de taller con la pauta de mantenimiento del manual.",
         ],
         imageAlt:
-          "Portada de lexus-anatomy: el sistema eléctrico del IS200 en dibujo isométrico con el motor en marcha, sus mazos encendidos con tensión, corriente y retorno a masa, y la ficha del mazo principal del vano con su referencia del EPC",
-      },
-    },
-  },
-  {
-    slug: "homie",
-    title: "Homie",
-    year: "2026",
-    featured: false,
-    tech: ["React", "TypeScript", "Hono", "SQLite", "Drizzle", "PWA", "Docker"],
-    image: homie,
-    // Self-hosted, so there is no public page to visit.
-    link: null,
-    repo: null,
-    text: {
-      en: {
-        status: "In development",
-        description:
-          "The whole home in one app, shared in real time: shopping, receipts, money, pantry, meals, chores, maintenance and documents. It reads receipts with its own OCR, warns before anything expires or renews, and the shopping list works with no signal. Self-hosted, with passkeys, and the data never goes through a third party.",
-        imageAlt:
-          "Homie on the floor plan of a home: each room has the colour of its section and a piece of the app, like the pantry in the kitchen, chores in the bedroom and the money in the study, next to a phone with the home screen",
-      },
-      es: {
-        status: "En desarrollo",
-        description:
-          "Toda la casa en una app compartida en tiempo real: compra, tickets, finanzas, despensa, menú, tareas, mantenimiento y documentos. Lee los tickets con su propio OCR, avisa antes de que algo caduque o se renueve y la lista de la compra funciona sin cobertura. Autoalojada, con passkeys, y los datos no pasan por ningún tercero.",
-        imageAlt:
-          "Homie sobre el plano de una casa: cada habitación tiene el color de su sección y una pieza de la app, como la despensa en la cocina, las tareas en el dormitorio y las finanzas en el estudio, junto a un móvil con la pantalla de Inicio",
+          "El vano motor del Lexus IS200 en dibujo isométrico con el capó abierto: el motor 1G-FE con su caja del aire y su admisión, las chapas cobrizas del escape, el radiador, los frenos y el cableado",
+        drawing: {
+          caption: "IS200 GXE10 · Vano motor · 1G-FE",
+          action: "Abrir el vano motor",
+          facts: [
+            { value: "1384", label: "piezas, cada una con su referencia y su fuente" },
+            { value: "91", label: "tramos de mazo que se encienden con la llave" },
+            { value: "11", label: "averías con diagnóstico guiado" },
+          ],
+        },
       },
     },
   },
@@ -272,30 +296,11 @@ const projects: ProjectData[] = [
       },
     },
   },
-  {
-    slug: "nhoa",
-    title: "nhoa",
-    year: "2026",
-    featured: false,
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    image: nhoa,
-    link: "https://nhoa-portfolio.vercel.app/",
-    repo: null,
-    text: {
-      en: {
-        description:
-          "Portfolio for Ainhoa Franco, who works in marketing, advertising and PR: editorial design, her work told as campaign case studies, and all the content editable from a single file.",
-        imageAlt: "Home page of Ainhoa Franco Granja's portfolio, with her name in large type and the round nhoa logo",
-      },
-      es: {
-        description:
-          "Portfolio para Ainhoa Franco, de marketing, publicidad y relaciones públicas: diseño editorial, su trabajo contado como casos de campaña y todo el contenido editable desde un solo fichero.",
-        imageAlt: "Portada del portfolio de Ainhoa Franco Granja, con su nombre en grande y el logotipo redondo de nhoa",
-      },
-    },
-  },
 ]
 
 export function getProjects(locale: Locale): Project[] {
-  return projects.map(({ text, ...project }) => ({ ...project, ...text[locale] }))
+  return projects.map(({ text, drawing, ...project }) => {
+    const { drawing: labels, ...rest } = text[locale]
+    return { ...project, ...rest, drawing: drawing && labels && { ...drawing, ...labels } }
+  })
 }

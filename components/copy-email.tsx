@@ -36,7 +36,7 @@ export function CopyEmail({ email, copyLabel, copiedLabel, failedLabel }: Props)
       <button
         type="button"
         onClick={copy}
-        className="grid size-14 place-items-center rounded-full border border-line-strong text-fg transition-colors hover:bg-surface"
+        className="grid size-14 place-items-center sm:size-16 border-2 border-line-strong text-fg transition-colors hover:bg-surface"
       >
         {result === "copied" ? (
           <Check aria-hidden="true" className="size-5 text-accent-text" />

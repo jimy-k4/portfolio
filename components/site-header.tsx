@@ -18,10 +18,9 @@ export function SiteHeader({ locale, nav }: Props) {
   const headerRef = useRef<HTMLElement>(null)
 
   const links = [
-    { id: "projects", label: nav.work },
     { id: "anatomy", label: nav.anatomy },
+    { id: "projects", label: nav.work },
     { id: "trajectory", label: nav.experience },
-    { id: "off-the-clock", label: nav.offTheClock },
     { id: "contact", label: nav.contact },
   ]
 
@@ -35,7 +34,7 @@ export function SiteHeader({ locale, nav }: Props) {
       },
       { rootMargin: "-45% 0px -50% 0px" },
     )
-    for (const id of ["top", "projects", "anatomy", "trajectory", "off-the-clock", "contact"]) {
+    for (const id of ["top", "anatomy", "projects", "trajectory", "contact"]) {
       const section = document.getElementById(id)
       if (section) observer.observe(section)
     }
@@ -66,12 +65,12 @@ export function SiteHeader({ locale, nav }: Props) {
   }
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-bg/75 py-1.5 pr-1.5 pl-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl sm:pl-2">
-        <a href="#top" className="flex min-h-11 items-center gap-2.5 rounded-full pr-3 text-sm font-semibold tracking-tight">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b-[3px] border-line-strong bg-bg">
+      <div className="relative mx-auto flex max-w-[90rem] items-center justify-between gap-2 px-4 py-1.5 sm:px-9">
+        <a href="#top" className="flex min-h-11 items-center gap-3 font-display text-xl uppercase">
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-full bg-fg text-[13px] font-bold tracking-[-0.04em] text-bg"
+            className="grid size-9 place-items-center bg-accent text-lg text-accent-ink"
           >
             JL
           </span>
@@ -79,14 +78,14 @@ export function SiteHeader({ locale, nav }: Props) {
           <span className="sr-only">, {nav.backToTop}</span>
         </a>
 
-        <nav aria-label={nav.label} className="hidden sm:block">
+        <nav aria-label={nav.label} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {links.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "location" : undefined}
-                  className="relative flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-muted transition-colors hover:text-fg aria-[current]:bg-surface aria-[current]:text-fg"
+                  className="flex min-h-11 items-center px-3 font-mono text-xs font-semibold uppercase hover:bg-surface aria-[current]:bg-fg aria-[current]:text-bg lg:px-4 lg:text-sm"
                 >
                   {label}
                 </a>
@@ -100,7 +99,7 @@ export function SiteHeader({ locale, nav }: Props) {
             href={otherHref}
             hrefLang={other}
             onClick={rememberLocale}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3 font-mono text-xs font-medium tracking-wider text-muted transition-colors hover:border-line-strong hover:text-fg"
+            className="flex min-h-11 min-w-11 items-center justify-center border-2 border-line-strong px-3 font-mono text-sm font-semibold hover:bg-accent hover:text-accent-ink"
           >
             <span lang={other}>{other.toUpperCase()}</span>
             <span className="sr-only" lang={other}>
@@ -113,7 +112,7 @@ export function SiteHeader({ locale, nav }: Props) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid size-11 place-items-center rounded-full text-fg transition-colors hover:bg-surface sm:hidden"
+            className="grid size-11 place-items-center md:hidden"
           >
             {menuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
             <span className="sr-only">{menuOpen ? nav.closeMenu : nav.openMenu}</span>
@@ -124,7 +123,7 @@ export function SiteHeader({ locale, nav }: Props) {
           id="mobile-menu"
           hidden={!menuOpen}
           aria-label={nav.label}
-          className="absolute inset-x-0 top-full mt-2 rounded-3xl border border-line bg-bg/95 p-2 shadow-xl backdrop-blur-xl sm:hidden"
+          className="absolute inset-x-0 top-full border-y-[3px] border-line-strong bg-bg md:hidden"
         >
           <ul>
             {links.map(({ id, label }) => (
@@ -133,7 +132,7 @@ export function SiteHeader({ locale, nav }: Props) {
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active === id ? "location" : undefined}
-                  className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-muted transition-colors hover:bg-surface hover:text-fg aria-[current]:text-fg"
+                  className="flex min-h-14 items-center border-t border-line px-4 font-display text-2xl uppercase aria-[current]:bg-accent aria-[current]:text-accent-ink"
                 >
                   {label}
                 </a>
