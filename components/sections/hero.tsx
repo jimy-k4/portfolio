@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowDown, BriefcaseBusiness, Mail, MapPin, Trophy } from "lucide-react"
+import { ArrowDown, BriefcaseBusiness, Mail, MapPin } from "lucide-react"
 
 import type { Dictionary } from "@/content/dictionary"
 import type { getProfile } from "@/content/profile"
@@ -7,6 +7,7 @@ import type { Project } from "@/content/projects"
 import { contact } from "@/content/site"
 import { ExternalLink } from "@/components/external-link"
 import { GitHubIcon, LinkedInIcon } from "@/components/icons"
+import { button, buttonOutline, container } from "@/components/styles"
 
 type Props = {
   dict: Dictionary
@@ -16,136 +17,130 @@ type Props = {
 
 export function Hero({ dict, projects, profile }: Props) {
   const { hero } = dict
-  // A finished project keeps its large card and its award, but leaves "Now building".
-  const current = projects.filter((project) => project.current)
-  const featured = projects.filter((project) => project.featured)
+  const cover = projects.find((project) => project.drawing)?.drawing
+  const featured = projects.filter((project) => project.featured).sort((a, b) => Number(!a.drawing) - Number(!b.drawing))
+  const awarded = projects.find((project) => project.award && project.awardUrl)
+  const icon = "grid size-12 place-items-center border-2 border-transparent transition-colors hover:border-line-strong"
 
   return (
     <section id="top" aria-labelledby="top-title" className="relative overflow-hidden">
-      <div aria-hidden="true" className="accent-glow pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="grain pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-32 pb-20 sm:px-6 sm:pt-48 sm:pb-28 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
-        <div className="rise">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted uppercase">{hero.eyebrow}</p>
+      <div className={`${container} relative pt-24 pb-10`}>
+        <h1
+          id="top-title"
+          className="toner font-display text-[clamp(5rem,27vw,17rem)] leading-[1.02] tracking-[-0.012em] uppercase md:text-[min(17vw,15.4rem)] md:whitespace-nowrap"
+        >
+          Juan Llinares
+        </h1>
 
-          <h1
-            id="top-title"
-            className="mt-6 text-[clamp(3.5rem,16vw,9.5rem)] leading-[0.85] font-semibold tracking-[-0.055em]"
-          >
-            Juan
-            <br />
-            Llinares<span className="text-accent-text">.</span>
-          </h1>
-
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-xl">{hero.description}</p>
-
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            <li className="inline-flex items-center gap-2">
-              <MapPin aria-hidden="true" className="size-4 text-subtle" />
-              {profile.location}
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <BriefcaseBusiness aria-hidden="true" className="size-4 text-subtle" />
-              {profile.availability}
-            </li>
-            {projects
-              .filter((project) => project.award && project.awardUrl)
-              .map((project) => (
-                <li key={project.slug}>
-                  <ExternalLink
-                    href={project.awardUrl!}
-                    newTabLabel={dict.work.newTab}
-                    className="inline-flex items-center gap-2 font-medium text-fg underline decoration-accent-text decoration-2 underline-offset-4 transition-colors hover:text-accent-text"
-                  >
-                    <Trophy aria-hidden="true" className="size-4 text-accent-text" />
-                    {project.title}: {project.award}
-                  </ExternalLink>
-                </li>
-              ))}
-          </ul>
-
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-fg px-6 font-medium text-bg transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-            >
-              {hero.cta}
-              <ArrowDown aria-hidden="true" className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line-strong px-6 font-medium transition-colors hover:bg-surface"
-            >
-              <Mail aria-hidden="true" className="size-4" />
-              {hero.email}
-            </a>
-            <div className="flex items-center gap-1">
-              <ExternalLink
-                href={contact.github}
-                newTabLabel={dict.work.newTab}
-                className="grid size-12 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"
-              >
-                <GitHubIcon className="size-5" />
-                <span className="sr-only">GitHub</span>
-              </ExternalLink>
-              <ExternalLink
-                href={contact.linkedin}
-                newTabLabel={dict.work.newTab}
-                className="grid size-12 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"
-              >
-                <LinkedInIcon className="size-5" />
-                <span className="sr-only">LinkedIn</span>
-              </ExternalLink>
+        <div className="relative mt-2 grid gap-8 md:-mt-[6vw] lg:-mt-[5vw] lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-end lg:gap-10 xl:-mt-16">
+          {cover && (
+            <div className="relative lg:order-last">
+              <Decals />
+              <Image
+                src={cover.light}
+                alt=""
+                preload
+                sizes="(min-width: 1440px) 940px, (min-width: 1024px) 65vw, 100vw"
+                className="slap relative h-auto w-full"
+              />
+              <p aria-hidden="true" className="absolute top-[9%] left-0 hidden -rotate-6 font-hand text-4xl leading-[0.8] whitespace-pre-line lg:block">
+                {hero.note}
+                <svg viewBox="0 0 80 90" className="ml-28 w-14 fill-none stroke-current stroke-[3]">
+                  <path d="M8 6C40 14 58 36 64 80M48 66l16 16 12-19" />
+                </svg>
+              </p>
             </div>
-          </div>
+          )}
 
-          <div className="mt-16 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="mr-1 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-subtle uppercase">
-              <span aria-hidden="true" className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-accent-text" />
-              </span>
-              {hero.nowBuilding}
-            </span>
-            {current.map((project) => (
-              <a
-                key={project.slug}
-                href={`#${project.slug}`}
-                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface/60 px-4 text-sm font-medium backdrop-blur transition-colors hover:border-line-strong"
+          <div className="lg:pt-32 lg:pb-4">
+            {awarded && (
+              <ExternalLink
+                href={awarded.awardUrl!}
+                newTabLabel={dict.work.newTab}
+                className="slap mb-9 inline-block -rotate-3 bg-violet px-4 py-3 text-white [animation-delay:250ms] hover:rotate-0"
               >
-                {project.title}
-              </a>
-            ))}
+                <span className="block font-display text-2xl leading-tight uppercase sm:text-3xl">{awarded.award}</span>
+                <span className="font-mono text-xs font-semibold uppercase">{awarded.title}</span>
+              </ExternalLink>
+            )}
+
+            <div className="slap relative border-[3px] border-line-strong bg-surface p-5 [animation-delay:120ms] lg:-rotate-1">
+              <span aria-hidden="true" className="tape -top-4 -left-6 -rotate-[24deg]" />
+              <p className="font-mono text-xs font-semibold uppercase">{hero.eyebrow}</p>
+              <p className="mt-3 leading-relaxed text-pretty">{hero.description}</p>
+              <ul className="mt-4 space-y-1 text-sm text-muted">
+                <li className="flex items-center gap-2">
+                  <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                  {profile.location}
+                </li>
+                <li className="flex items-center gap-2">
+                  <BriefcaseBusiness aria-hidden="true" className="size-4 shrink-0" />
+                  {profile.availability}
+                </li>
+              </ul>
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <a href="#anatomy" className={button}>
+                  {hero.cta}
+                  <ArrowDown aria-hidden="true" className="size-5" />
+                </a>
+                <a href={`mailto:${contact.email}`} className={buttonOutline}>
+                  <Mail aria-hidden="true" className="size-5" />
+                  {hero.email}
+                </a>
+                <ExternalLink href={contact.github} newTabLabel={dict.work.newTab} className={icon}>
+                  <GitHubIcon className="size-5" />
+                  <span className="sr-only">GitHub</span>
+                </ExternalLink>
+                <ExternalLink href={contact.linkedin} newTabLabel={dict.work.newTab} className={icon}>
+                  <LinkedInIcon className="size-5" />
+                  <span className="sr-only">LinkedIn</span>
+                </ExternalLink>
+              </div>
+            </div>
           </div>
         </div>
 
-        <ProjectStack projects={featured} />
+        {/* Like the car select of a racing game from the same years. */}
+        <nav aria-label={hero.select} className="mt-10">
+          <ul className="grid grid-cols-2 border-[3px] border-line-strong bg-surface lg:grid-cols-4">
+            {featured.map((project, index) => (
+              <li
+                key={project.slug}
+                className={`border-line-strong ${index % 2 ? "border-l-[3px]" : ""} ${index > 1 ? "border-t-[3px] lg:border-t-0" : ""} ${index === 2 ? "lg:border-l-[3px]" : ""}`}
+              >
+                <a
+                  href={`#${project.slug}`}
+                  className="group flex h-full flex-col gap-2 p-3 transition-colors hover:bg-accent hover:text-accent-ink sm:flex-row sm:items-center sm:gap-4"
+                >
+                  <Image
+                    src={project.drawing?.light ?? project.image}
+                    alt=""
+                    sizes="112px"
+                    className="h-16 w-24 shrink-0 object-contain"
+                  />
+                  <span>
+                    <span className="block font-display text-xl leading-tight uppercase">{project.title}</span>
+                    <span className="font-mono text-xs text-muted group-hover:text-accent-ink">{project.current ? hero.nowBuilding : project.year}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )
 }
 
-/** Decorative stack with the screenshots of the featured projects; the cards below carry the links. */
-function ProjectStack({ projects }: { projects: Project[] }) {
-  const [front, back] = projects.filter((project) => project.group !== "anatomy")
-  const anatomy = projects.find((project) => project.slug === "kawa-anatomy")
-  if (!front || !back) return null
-
-  const card = "absolute w-[86%] overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/40"
+/** The blocks of colour behind the bike, cut like its own decals. */
+function Decals() {
   return (
-    <div aria-hidden="true" className="stack-in relative hidden aspect-[5/6] lg:block">
-      {anatomy && (
-        <div className={`${card} top-0 left-0 -rotate-[3deg]`}>
-          <Image src={anatomy.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
-        </div>
-      )}
-      <div className={`${card} ${anatomy ? "top-[30%]" : "top-0"} right-0 rotate-[5deg]`}>
-        <Image src={back.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
-      </div>
-      <div className={`${card} bottom-0 left-[4%] -rotate-[4deg]`}>
-        <Image src={front.image} alt="" sizes="416px" placeholder="blur" className="h-auto w-full" />
-      </div>
-    </div>
+    <svg aria-hidden="true" viewBox="0 0 970 520" preserveAspectRatio="none" className="toner absolute inset-x-0 bottom-[12%] h-[62%] w-full">
+      <path className="fill-lime" d="M120 0H970V300L700 520H0Z" />
+      <path className="fill-violet" d="M700 520 970 300V420L850 520Z" />
+      <path className="fill-bone" d="M0 520 26 408 560 520Z" />
+    </svg>
   )
 }

@@ -2,34 +2,28 @@ import type { AccentTitle } from "@/content/dictionary"
 
 type Props = {
   id: string
-  index: string
-  label: string
   title: AccentTitle
   subtitle?: string
 }
 
-export function SectionHeading({ id, index, label, title, subtitle }: Props) {
+export function SectionHeading({ id, title, subtitle }: Props) {
   return (
-    <div className="reveal grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
-      <div>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-          <span className="text-accent-text">{index}</span> / {label}
-        </p>
-        <h2
-          id={id}
-          className="mt-4 text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
-        >
-          {title.before}
-          <AccentWord>{title.em}</AccentWord>
-          {title.after}
-        </h2>
-      </div>
-      {subtitle && <p className="max-w-md text-lg leading-relaxed text-pretty text-muted md:justify-self-end">{subtitle}</p>}
+    <div className="reveal grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-12">
+      <h2 id={id} className="font-display text-[clamp(3rem,min(15.5vw,11vw+1.5rem),9.5rem)] leading-[1.06] tracking-[-0.01em] text-balance uppercase">
+        <Title title={title} />
+      </h2>
+      {subtitle && <p className="max-w-md text-lg leading-relaxed text-pretty text-muted lg:justify-self-end lg:pb-4">{subtitle}</p>}
     </div>
   )
 }
 
-/** The italic serif word that gives headings their contrast. */
-export function AccentWord({ children }: { children: string }) {
-  return <em className="pr-[0.05em] font-serif text-[1.1em] font-normal tracking-[-0.01em] italic">{children}</em>
+/** A heading in toner, with one word on a strip of the accent colour. */
+export function Title({ title }: { title: AccentTitle }) {
+  return (
+    <span className="toner block">
+      {title.before}
+      <em className="inline-block -rotate-1 bg-accent px-[0.12em] text-accent-ink not-italic">{title.em}</em>
+      {title.after}
+    </span>
+  )
 }

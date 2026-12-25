@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- The covers of the profiles. Serve the repo over HTTP and open with ?og (1200x630), ?linkedin (1584x396), ?kofi (1200x400)
+     or ?github (1600x520), and capture the page at that size. ?github&layer=name shows one layer alone, on transparent. -->
+<html lang="en">
+<meta charset="utf-8" />
+<title>Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #d6d4ca; color: #121210; }
+  .grain { position: absolute; inset: 0; background: url(../texture/grain.webp) 0 0 / 420px; }
+  .toner { filter: url(#rough); mask: url(../texture/toner.webp) 0 0 / 560px; }
+  h1 { position: absolute; font: 400 1px/1 Anton; text-transform: uppercase; white-space: nowrap; letter-spacing: -0.012em; }
+  .slab, img { position: absolute; }
+  p { position: absolute; font: 600 1px/1.5 "IBM Plex Mono"; text-transform: uppercase; }
+  .og h1 { left: 40px; top: 26px; font-size: 206px; }
+  .og .slab { left: 330px; top: 285px; width: 870px; height: 330px; }
+  .og img { width: 690px; left: 470px; top: 122px; }
+  .og p { left: 44px; bottom: 44px; font-size: 21px; }
+  /* LinkedIn covers the lower left corner with the photo. */
+  .linkedin h1 { left: 40px; top: 26px; font-size: 166px; }
+  .linkedin .slab { left: 880px; top: 120px; width: 704px; height: 252px; }
+  .linkedin img { width: 510px; left: 1010px; top: 14px; }
+  .linkedin p { left: 470px; top: 236px; font-size: 19px; }
+  .kofi h1 { left: 32px; top: 20px; font-size: 118px; }
+  .kofi .slab { left: 590px; top: 142px; width: 610px; height: 234px; }
+  .kofi img { width: 510px; left: 660px; top: 22px; }
+  .kofi p { left: 36px; top: 198px; font-size: 18px; }
+  .github h1 { left: 48px; top: 34px; font-size: 212px; }
+  .github .slab { left: 800px; top: 206px; width: 800px; height: 290px; }
+  .github img { width: 640px; left: 910px; top: 34px; }
+  .github p { left: 54px; bottom: 44px; font-size: 25px; }
+  :where([data-layer]) > :where(:not(svg:first-of-type)) { visibility: hidden; }
+  [data-layer] { background: none; }
+  [data-layer="paper"] { background: #d6d4ca; }
+  [data-layer="paper"] > .grain, [data-layer="paper"] > p, [data-layer="name"] > h1, [data-layer="slab"] > .slab, [data-layer="bike"] > img { visibility: visible; }
+</style>
+<svg width="0" height="0" style="position: absolute"><filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter></svg>
+<div class="grain"></div>
+<h1 class="toner">Juan Llinares</h1>
+<svg class="slab toner" viewBox="0 0 970 520" preserveAspectRatio="none">
+  <path fill="#7fd22f" d="M120 0H970V300L700 520H0Z" /><path fill="#49328a" d="M700 520 970 300V420L850 520Z" /><path fill="#efede4" d="M0 520 26 408 560 520Z" />
+</svg>
+<img src="../projects/kawa-anatomy-light.webp" alt="" />
+<p>kawa-anatomy<br />lexus-anatomy<br />Gym.y<br />Bruto</p>
+<script>
+  const [format, layer] = location.search.slice(1).split("&layer=")
+  document.body.className = format || "og"
+  if (layer) document.body.dataset.layer = layer
+</script>
+</html>

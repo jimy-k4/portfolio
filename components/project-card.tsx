@@ -5,51 +5,52 @@ import type { Dictionary } from "@/content/dictionary"
 import type { Project } from "@/content/projects"
 import { ExternalLink } from "@/components/external-link"
 import { GitHubIcon, ProductHuntIcon, XIcon } from "@/components/icons"
+import { chip } from "@/components/styles"
 
 type Props = {
   project: Project
   labels: Dictionary["work"]
   featured?: boolean
-  /** Spans both columns of the featured grid, with the image beside the text on large screens. */
+  /** Takes the whole row, with the image beside the text on large screens. */
   wide?: boolean
+  /** Sticks the photo slightly crooked, as if by hand. */
+  tilt?: string
 }
 
-export function ProjectCard({ project, labels, featured = false, wide = false }: Props) {
+const footLink = "inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
+
+/** A project as a photo taped to the sheet. */
+export function ProjectCard({ project, labels, featured = false, wide = false, tilt = "" }: Props) {
   return (
     <article
       id={project.slug}
-      className={`reveal group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""}`}
+      className={`reveal group relative flex flex-col border-[3px] border-line-strong bg-surface p-3 sm:p-4 ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-6" : ""}`}
     >
-      {/* Wide, the screenshot keeps its 16:10 framed in the middle of its half rather than being cropped to the text's height. */}
-      <div className={wide ? "contents lg:flex lg:items-center lg:border-r lg:border-line lg:p-8" : "contents"}>
-        <div
-          className={`relative aspect-[16/10] overflow-hidden border-b border-line bg-bg ${wide ? "lg:w-full lg:rounded-2xl lg:border" : ""}`}
-        >
+      <div className={`relative ${wide ? "lg:self-start" : ""} ${tilt}`}>
+        <span aria-hidden="true" className="tape -top-7 left-[calc(50%-3.75rem)] z-10 rotate-2" />
+        <div className="aspect-[16/10] overflow-hidden border-[3px] border-line-strong bg-bg">
           <Image
             src={project.image}
             alt={project.imageAlt}
             placeholder="blur"
-            sizes={featured ? "(min-width: 1152px) 560px, (min-width: 1024px) 50vw, 100vw" : "(min-width: 1152px) 368px, (min-width: 768px) 33vw, 100vw"}
-            className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+            sizes={wide ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1440px) 660px, (min-width: 1024px) 50vw, 100vw"}
+            className="size-full object-cover"
           />
         </div>
       </div>
 
-      <div className={`flex flex-1 flex-col ${featured ? "p-6 sm:p-8" : "p-6"}`}>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-subtle">
-          <span>{project.year}</span>
-          {project.status && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-muted">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-text" />
-              {project.status}
-            </span>
-          )}
+      <div className="flex flex-1 flex-col p-2 pt-5 sm:p-3 sm:pt-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs font-semibold text-subtle uppercase">
+          <span>
+            {project.year}
+            {project.status && ` / ${project.status}`}
+          </span>
           {project.award && project.awardUrl && (
             // Above the card's link overlay, so it opens the proof instead of the project.
             <ExternalLink
               href={project.awardUrl}
               newTabLabel={labels.newTab}
-              className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 font-medium text-accent-ink transition-transform hover:-translate-y-px motion-reduce:transition-none"
+              className="relative z-10 inline-flex items-center gap-1.5 bg-violet px-2 py-1 text-white before:absolute before:inset-x-0 before:-inset-y-2.5"
             >
               <Trophy aria-hidden="true" className="size-3.5" />
               {project.award}
@@ -57,34 +58,29 @@ export function ProjectCard({ project, labels, featured = false, wide = false }:
           )}
         </div>
 
-        <h3 className={`font-semibold tracking-tight ${featured ? "mt-4 text-3xl" : "mt-3 text-xl"}`}>
+        <h3 className={`mt-3 font-display leading-[1.05] uppercase ${featured ? "text-6xl sm:text-7xl" : "text-5xl"}`}>
           {project.link ? (
             // The ::after overlay makes the whole card a link to the live project.
             <ExternalLink
               href={project.link}
               newTabLabel={labels.newTab}
-              className="inline-flex items-center gap-1.5 after:absolute after:inset-0 after:content-['']"
+              className="inline-flex items-center gap-2 after:absolute after:inset-0 after:content-['']"
             >
-              {project.title}
-              <ArrowUpRight
-                aria-hidden="true"
-                className={`${featured ? "size-6" : "size-5"} text-subtle transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text`}
-              />
+              <span className="group-hover:bg-accent group-hover:text-accent-ink">{project.title}</span>
+              <ArrowUpRight aria-hidden="true" className="size-9 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none" />
             </ExternalLink>
           ) : (
             project.title
           )}
         </h3>
 
-        <p className={`mt-3 leading-relaxed text-pretty text-muted ${featured ? "text-base sm:text-lg" : "text-[15px]"}`}>
-          {project.description}
-        </p>
+        <p className={`mt-3 leading-relaxed text-pretty text-muted ${featured ? "sm:text-lg" : ""}`}>{project.description}</p>
 
         {featured && project.highlights && (
           <ul aria-label={labels.highlights} className="mt-5 space-y-2.5">
             {project.highlights.map((highlight) => (
               <li key={highlight} className="flex gap-3 text-[15px] leading-relaxed text-pretty">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-text" />
+                <span aria-hidden="true" className="mt-[0.5em] size-2 shrink-0 bg-accent-text" />
                 {highlight}
               </li>
             ))}
@@ -93,19 +89,15 @@ export function ProjectCard({ project, labels, featured = false, wide = false }:
 
         <ul aria-label={labels.tech} className="mt-6 flex flex-wrap gap-1.5">
           {project.tech.map((tech) => (
-            <li key={tech} className="rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-[11px] text-muted">
+            <li key={tech} className={chip}>
               {tech}
             </li>
           ))}
         </ul>
 
-        <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 pt-6 text-sm">
+        <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 pt-5 text-sm">
           {project.repo ? (
-            <ExternalLink
-              href={project.repo}
-              newTabLabel={labels.newTab}
-              className="inline-flex min-h-11 items-center gap-2 font-medium text-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
-            >
+            <ExternalLink href={project.repo} newTabLabel={labels.newTab} className={footLink}>
               <GitHubIcon className="size-4" />
               {labels.code}
             </ExternalLink>
@@ -116,21 +108,13 @@ export function ProjectCard({ project, labels, featured = false, wide = false }:
             </span>
           )}
           {project.social && (
-            <ExternalLink
-              href={project.social.url}
-              newTabLabel={labels.newTab}
-              className="inline-flex min-h-11 items-center gap-2 font-medium text-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
-            >
+            <ExternalLink href={project.social.url} newTabLabel={labels.newTab} className={footLink}>
               <XIcon className="size-3.5" />
               {project.social.label}
             </ExternalLink>
           )}
           {project.productHunt && (
-            <ExternalLink
-              href={project.productHunt}
-              newTabLabel={labels.newTab}
-              className="inline-flex min-h-11 items-center gap-2 font-medium text-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
-            >
+            <ExternalLink href={project.productHunt} newTabLabel={labels.newTab} className={footLink}>
               <ProductHuntIcon className="size-4" />
               Product Hunt
             </ExternalLink>
@@ -141,7 +125,7 @@ export function ProjectCard({ project, labels, featured = false, wide = false }:
               <ExternalLink
                 href={project.credit.url}
                 newTabLabel={labels.newTab}
-                className="inline-flex min-h-11 items-center font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg"
+                className="inline-flex min-h-11 items-center font-semibold text-fg underline underline-offset-4"
               >
                 {project.credit.name}
               </ExternalLink>
