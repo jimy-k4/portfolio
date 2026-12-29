@@ -155,9 +155,9 @@ const projects: ProjectData[] = [
     drawing: {
       light: kawaLight,
       plate: "lilac",
-      url: "https://kawa-anatomy.vercel.app/figures/carroceria/carroceria.html?colorway=7F",
+      url: "https://kawasaki-zx6r-g2.vercel.app/figures/carroceria/carroceria.html?colorway=7F",
     },
-    link: "https://kawa-anatomy.vercel.app/",
+    link: "https://kawasaki-zx6r-g2.vercel.app/",
     repo: null,
     text: {
       en: {
@@ -217,8 +217,8 @@ const projects: ProjectData[] = [
     group: "anatomy",
     tech: ["JavaScript", "SVG", "Node.js", "Anatomy kit", "Vercel"],
     image: lexusAnatomy,
-    drawing: { light: lexusLight, plate: "steel", url: "https://lexus-anatomy.vercel.app/vano" },
-    link: "https://lexus-anatomy.vercel.app/",
+    drawing: { light: lexusLight, plate: "steel", url: "https://lexus-is-xe10.vercel.app/vano" },
+    link: "https://lexus-is-xe10.vercel.app/",
     repo: null,
     text: {
       en: {
